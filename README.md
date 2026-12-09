@@ -57,7 +57,7 @@ npm run dev:client                    # Vue-klienten på :3001 med hot reload, /
 | ------------------------------------------------------------ | --------- | ---------- |
 | Databasfrågor för query `Turer` (`extensions.databasfragor`) | 51        | 2          |
 
-Före-värdet kommer från M4. I steg 3 bevisas det av ett test: med DataLoader bortkopplad blir siffran ___.
+Före-värdet kommer från M4. I steg 3 bevisas det av ett test: med DataLoader bortkopplad i `Tour.user` blir siffran **51**, och testet skriver: `AssertionError: expected 51 to be less than or equal to 2`.
 
 ## Images
 
