@@ -51,9 +51,17 @@ npm run dev:client                    # Vue-klienten på :3001 med hot reload, /
     npm run mongo:smoke [id]  # skriver en tur ur Postgres som ett dokument i MongoDB och läser tillbaka
     npm run migrate:logs      # alla turer med mätpunkter → MongoDB, med kontroll av antalet (M5)
 
+## Mätning före/efter (M5)
+
+| Mätning                                                      | Före (M4) | Efter (M5) |
+| ------------------------------------------------------------ | --------- | ---------- |
+| Databasfrågor för query `Turer` (`extensions.databasfragor`) | 51        | 2          |
+
+Före-värdet kommer från M4. I steg 3 bevisas det av ett test: med DataLoader bortkopplad blir siffran ___.
+
 ## Images
 
-Pipelinen (jobbet *Image* i `.github/workflows/ci.yml`) bygger `api` och `client` på varje PR och publicerar dem i GHCR vid merge till `main`, taggade med commitens sha:
+Pipelinen (jobbet _Image_ i `.github/workflows/ci.yml`) bygger `api` och `client` på varje PR och publicerar dem i GHCR vid merge till `main`, taggade med commitens sha:
 
     ghcr.io/<ägare>/<repo>-api:sha-1a2b3c4
     ghcr.io/<ägare>/<repo>-client:sha-1a2b3c4
