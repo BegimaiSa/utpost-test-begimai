@@ -26,7 +26,7 @@ afterAll(async () => {
 
 describe("GraphQL-API:et mot riktig databas", () => {
   it("turlistan: 50 turer med vem som gick – för två databasfrågor, inte 51", async () => {
-    const { data, errors } = await graphql(/* GraphQL */ `
+    const { data, errors, extensions } = await graphql(/* GraphQL */ `
       query Turer {
         tours {
           id
@@ -39,8 +39,11 @@ describe("GraphQL-API:et mot riktig databas", () => {
     `);
     expect(errors).toBeUndefined();
     expect(data.tours).toHaveLength(50);
-    for (const tour of data.tours)
+    for (const tour of data.tours) {
       expect(tour.user.displayName).toEqual(expect.any(String));
+    }
+    // Regressionstest på N+1 (skuld 6): utan DataLoader i Tour.user kostar frågan 1 + 50.
+    expect(extensions.databasfragor).toBeLessThanOrEqual(2);
   });
 
   it("guide(slug) som inte finns är null – inte ett fel", async () => {
